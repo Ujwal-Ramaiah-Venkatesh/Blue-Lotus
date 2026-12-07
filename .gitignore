@@ -1,0 +1,16 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+.vite/
+
+# Raw uncurated source assets (all required runtime assets live in public/)
+Photos/
+
+# Logs & local environment
+*.log
+npm-debug.log*
+.env
+.env.*
+.DS_Store
+Thumbs.db

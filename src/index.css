@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7FAF9;
+    color: #111E22;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    section[id] {
+      scroll-margin-top: 5rem;
+    }
+  }
+}
+
+/* Strict viewport-fit Hero height: 100vh -> 100svh -> 100dvh */
+.hero-viewport {
+  height: calc(100vh - 4rem - 4.25rem - env(safe-area-inset-bottom, 0px));
+  height: calc(100svh - 4rem - 4.25rem - env(safe-area-inset-bottom, 0px));
+  height: calc(100dvh - 4rem - 4.25rem - env(safe-area-inset-bottom, 0px));
+  min-height: 500px;
+}
+
+@media (min-width: 768px) {
+  .hero-viewport {
+    height: calc(100vh - 4.75rem);
+    height: calc(100svh - 4.75rem);
+    height: calc(100dvh - 4.75rem);
+    min-height: 580px;
+  }
+}
+
+/* Distinct architectural button styles (no plain cream-white rounded pills) */
+.btn-architectural-primary {
+  @apply inline-flex items-center justify-center gap-2.5 rounded-xl bg-accent px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.11em] text-white shadow-card transition-all duration-300 hover:bg-accent-dark hover:-translate-y-0.5 active:translate-y-0;
+}
+
+.btn-architectural-outline {
+  @apply inline-flex items-center justify-center gap-2.5 rounded-xl border border-accent/60 bg-brand-deep/45 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.11em] text-white backdrop-blur-sm transition-all duration-300 hover:border-accent hover:bg-accent/15 hover:-translate-y-0.5;
+}
+
+.btn-architectural-teal {
+  @apply inline-flex items-center justify-center gap-2.5 rounded-xl bg-brand px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white shadow-sm transition-all duration-300 hover:bg-brand-dark hover:-translate-y-0.5;
+}
+
+.btn-architectural-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-brand/25 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-brand transition-all duration-300 hover:border-accent/60 hover:bg-brand-tint/40;
+}
+
+/* Custom subtle scrollbars for modal / lookbooks */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #EEF4F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #16424E;
+  border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
